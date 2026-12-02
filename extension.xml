@@ -2,7 +2,7 @@
 <software>
     <metadata>
         <name>eZ Publish eZ Teamroom Solution LS</name>
-        <version>//autogentag//</version>
+        <version>1.4.1</version>
         <copyright>Copyright (C) 1999-2013 eZ Systems AS</copyright>
         <license>//EZP_LICENSE//</license>
         <info_url>http://projects.ez.no/ezteamroom</info_url>
