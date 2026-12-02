@@ -30,38 +30,7 @@ require_once( 'Base/src/base.php' );
 {
     ezcBase::autoload( $className );
 }*/
+// Mail server settings come from teamroom.ini [DefaultMailServerSettings], never from this file.
 eZTeamroom::investigateMailAccounts();
-return;
-
-$pop3 = new ezcMailPop3Transport( 'pop.gmx.de', null, array() );
-$pop3->authenticate( 'apost1@gmx.de', 'Yiezee5v' );
-
-$parser = new ezcMailParser();
-$messages = $pop3->listMessages();
-foreach ( $messages as $messageNr => $size )
-{
-    $set     = new ezcMailVariableSet( $pop3->top( $messageNr ) );
-    $mailSet = $parser->parseMail( $set );
-    $mail    = $mailSet[0];
-    if ( preg_match( "/.?Teamroom '([^']*)' \(([0-9]+)\)/", $mail->to[0], $treffer ) )
-    {
-        if ( isset( $treffer[2] ) ) // by ID
-        {
-        }
-        else if ( isset( $treffer[1] ) ) // by name
-        {
-        }
-        else
-        {
-            eZDebug::writeWarning( 'No teamroom name or ID found in receiver information ' .  $mail->to[0] );
-        }
-    }
-    else
-    {
-        eZDebug::writeDebug( 'Skipped email with receiver ' . $mail->to[0] );
-    }
-}
-
-$pop3->disconnect();
 
 ?>
