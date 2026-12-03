@@ -31,7 +31,8 @@ class ezteamroomInfo
     public static function info()
     {
         return array( 'Name'              => "eZ Publish eZ Teamroom Solution",
-                      'Version'           => "1.4.2",
+                      'Version'           => "1.4.3",
+                      'Official status'           => "Approved",
                       'Copyright'         => "Copyright (C) 2007-2013 eZ Systems",
                       'Info_url'          => "https://github.com/se7enxweb/ezteamroom",
                       'License'           => "GNU General Public License v2.0 (or any later version)" );
