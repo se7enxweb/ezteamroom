@@ -106,7 +106,7 @@ elseif ( $http->hasPostVariable( 'StoreRoleChangesButton' ) &&
 elseif ( $http->hasPostVariable( 'MoveUser' ) )
 {
     $keys = array_keys( $http->postVariable( 'MoveUser' ) );
-    list( $moveUserID, $moveToGroupID ) = split( '_', $keys[0] );
+    list( $moveUserID, $moveToGroupID ) = array_pad( explode( '_', (string) $keys[0], 2 ), 2, 0 );
 
     $moveUserNode = eZContentObjectTreeNode::fetch( (int)$moveUserID );
     $moveToNode   = eZContentObjectTreeNode::fetch( (int)$moveToGroupID );
