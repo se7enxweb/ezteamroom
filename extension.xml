@@ -2,9 +2,9 @@
 <software>
     <metadata>
         <name>eZ Publish eZ Teamroom Solution LS</name>
-        <version>1.4.1</version>
+        <version>1.4.2</version>
         <copyright>Copyright (C) 1999-2013 eZ Systems AS</copyright>
-        <license>//EZP_LICENSE//</license>
-        <info_url>http://projects.ez.no/ezteamroom</info_url>
+        <license>GNU General Public License v2.0 (or any later version)</license>
+        <info_url>https://github.com/se7enxweb/ezteamroom</info_url>
     </metadata>
 </software>

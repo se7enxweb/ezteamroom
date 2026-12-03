@@ -1,0 +1,27 @@
+Changes from 1.4.1 to 1.4.2
+
+*Security*
+
+- Fixed: SQL injection in teamroom/manage: the user ID taken from the
+  RememberInviteButton key is cast to int before it reaches SQL. Anyone with
+  the teamroom/manage policy could inject SQL before.
+- Fixed: the process and collaboration IDs of the member registration approval
+  event are cast to int before they reach SQL.
+- Fixed: the mail import cronjob no longer carries a mail account with its
+  password in dead code; mail servers come from teamroom.ini
+  [DefaultMailServerSettings] only.
+
+*Bugs*
+
+- Fixed: composer.json installed the extension as extension/bcwebshop (since
+  the file was added); it installs as extension/ezteamroom now, with
+  installer-name next to exponential-extension-name and
+  ezpublish-legacy-extension-name. A site that installed 1.4.0 or 1.4.1 with
+  Composer and activated bcwebshop must activate ezteamroom instead.
+- Fixed: moving a member in teamroom/manage stopped with a fatal error on
+  PHP 7 and later (split() was removed); it uses explode() now.
+
+*Other*
+
+- Updated: ezinfo.php and extension.xml carry the version 1.4.2, the license
+  GPL v2.0 (or any later version) and the GitHub project URL.

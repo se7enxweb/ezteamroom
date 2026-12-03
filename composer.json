@@ -20,6 +20,7 @@
     },
     "extra": {
         "exponential-extension-name": "ezteamroom",
-        "ezpublish-legacy-extension-name": "ezteamroom"
+        "ezpublish-legacy-extension-name": "ezteamroom",
+        "installer-name": "ezteamroom"
     }
 }
