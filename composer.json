@@ -2,7 +2,7 @@
     "name": "se7enxweb/ezteamroom",
     "description": "eZ Publish Legacy extension which provides a advanced team management solution for extending thet default eZ Publish within an well developed extension. Great for smart developers!",
     "type": "exponential-extension",
-    "keywords": [ "eZ Publish", "eZ Publish Legacy", "eZ Publish Platform", "shop", "webshop", "store", "extension", "usa", "north-america" ],
+    "keywords": [ "eZ Publish", "eZ Publish Legacy", "eZ Publish Platform", "Exponential", "extension", "teamroom", "collaboration" ],
     "homepage": "https://github.com/se7enxweb/ezteamroom",
     "license": "GPL-2.0-or-later",
     "authors": [
@@ -19,7 +19,7 @@
         "se7enxweb/exponential-legacy-installer": "^2.2.6"
     },
     "extra": {
-        "exponential-extension-name": "bcwebshop",
-        "ezpublish-legacy-extension-name": "bcwebshop"
+        "exponential-extension-name": "ezteamroom",
+        "ezpublish-legacy-extension-name": "ezteamroom"
     }
 }

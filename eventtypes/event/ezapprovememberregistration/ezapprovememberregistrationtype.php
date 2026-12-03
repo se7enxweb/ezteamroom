@@ -88,7 +88,7 @@ class eZApproveMemberRegistrationType extends eZWorkflowEventType
         $db = eZDb::instance();
         $taskResult = $db->arrayQuery( 'SELECT workflow_process_id, collaboration_id '.
                                        'FROM ezapprove_items '.
-                                       'WHERE workflow_process_id = ' . $process->attribute( 'id' )  );
+                                       'WHERE workflow_process_id = ' . (int) $process->attribute( 'id' )  );
         if ( count( $taskResult ) > 0 )
         {
             $collaborationID = $taskResult[0]['collaboration_id'];
@@ -124,7 +124,7 @@ class eZApproveMemberRegistrationType extends eZWorkflowEventType
         $collaborationItem = eZApproveMemberRegistrationCollaborationHandler::createApproval( $teamroomID, $userID );
         $db = eZDB::instance();
         $db->query( 'INSERT INTO ezapprove_items( workflow_process_id, collaboration_id )
-                       VALUES(' . $process->attribute( 'id' ) . ',' . $collaborationItem->attribute( 'id' ) . ' ) ' );
+                       VALUES(' . (int) $process->attribute( 'id' ) . ',' . (int) $collaborationItem->attribute( 'id' ) . ' ) ' );
     }
 
     function checkApproveMemberRegistrationCollaboration( $process, $event, $collaborationID )
@@ -152,7 +152,7 @@ class eZApproveMemberRegistrationType extends eZWorkflowEventType
         if ( $approvalStatus != eZApproveMemberRegistrationCollaborationHandler::STATUS_WAITING )
         {
             $db = eZDB::instance();
-            $db->query( 'DELETE FROM ezapprove_items WHERE workflow_process_id = ' . $process->attribute( 'id' )  );
+            $db->query( 'DELETE FROM ezapprove_items WHERE workflow_process_id = ' . (int) $process->attribute( 'id' )  );
         }
         return $status;
     }

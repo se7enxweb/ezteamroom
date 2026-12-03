@@ -63,7 +63,8 @@ if ( $http->hasPostVariable( 'InviteButton' ) )
 elseif ( $http->hasPostVariable( 'RememberInviteButton' ) )
 {
     $keys = array_keys ( $http->postVariable( 'RememberInviteButton' ) );
-    $userContentObjectID = $keys[0];
+    // The array key comes from the request: cast it before it reaches SQL.
+    $userContentObjectID = (int) $keys[0];
     $receiverUserObject = eZUser::fetch( $userContentObjectID );
 
     if ( $receiverUserObject )
